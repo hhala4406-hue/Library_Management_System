@@ -23,3 +23,21 @@ def create_table():
     connection.commit()
 
     connection.close()
+
+
+def add_pdf_column():
+
+    connection = connect_db()
+    cursor = connection.cursor()
+
+    cursor.execute("PRAGMA table_info(books)")
+    columns = [column[1] for column in cursor.fetchall()]
+
+    if "pdf_file" not in columns:
+        cursor.execute(
+            "ALTER TABLE books ADD COLUMN pdf_file TEXT"
+        )
+
+    connection.commit()
+    connection.close()
+

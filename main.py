@@ -10,7 +10,7 @@ from operations import (
 
 
 create_table()
-
+add_pdf_column()
 
 while True:
 
