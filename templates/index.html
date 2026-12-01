@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Library Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Library Management System</h1>
+        <p>Manage your digital library</p>
+    </header>
+
+    <section class="form-section">
+
+        <h2>Add New Book</h2>
+
+        <form id="bookForm">
+
+            <input type="text" name="title"
+                   placeholder="Book Title" required>
+
+            <input type="text" name="author"
+                   placeholder="Author Name" required>
+
+            <input type="number" name="year"
+                   placeholder="Publication Year" required>
+
+            <label for="pdf">Select PDF Book</label>
+
+            <input type="file" name="pdf" id="pdf"
+                   accept=".pdf,application/pdf" required>
+
+            <button type="submit">Upload Book</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+    <section class="books-section">
+
+        <h2>My Books</h2>
+
+        <input type="text" id="search"
+               placeholder="Search books...">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Year</th>
+                    <th>PDF</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="booksTable"></tbody>
+        </table>
+
+    </section>
+
+<div id="editModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Edit Book</h2>
+
+        <form id="editForm">
+
+            <input type="hidden" id="editId">
+
+            <input
+                type="text"
+                id="editTitle"
+                placeholder="Book Title"
+                required
+            >
+
+            <input
+                type="text"
+                id="editAuthor"
+                placeholder="Author Name"
+                required
+            >
+
+            <input
+                type="number"
+                id="editYear"
+                placeholder="Publication Year"
+                required
+            >
+
+            <div class="modal-actions">
+
+                <button type="submit">Save Changes</button>
+
+                <button type="button"
+                        class="cancel-btn"
+                        onclick="closeEditModal()">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

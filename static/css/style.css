@@ -1,0 +1,129 @@
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+form input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+form button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+td a {
+    color: #2563eb;
+    text-decoration: none;
+    margin: 4px;
+}
+
+td a:hover {
+    text-decoration: underline;
+}
+
+#message {
+    margin-top: 15px;
+}
+
+
+/* Action buttons */
+
+.edit-btn {
+    background: #2563eb;
+    color: white;
+    margin: 3px;
+    padding: 8px 12px;
+}
+
+.delete-btn {
+    background: #dc2626;
+    color: white;
+    margin: 3px;
+    padding: 8px 12px;
+}
+
+.edit-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+/* Edit modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.modal-actions button {
+    flex: 1;
+}
+
+.cancel-btn {
+    background: #64748b;
+}
+
+.cancel-btn:hover {
+    background: #475569;
+}
+
+/* Table improvements */
+
+table {
+    min-width: 750px;
+}
+
+.books-section {
+    overflow-x: auto;
+}
+
+td {
+    vertical-align: middle;
+}

@@ -1,62 +1,51 @@
 from database import connect_db
 
 #إضافة كتاب
-def add_book(title, author, year):
 
+def add_book(title, author, year, pdf_file=None):
     connection = connect_db()
-
     cursor = connection.cursor()
 
     cursor.execute("""
-        INSERT INTO books (title, author, year)
-        VALUES (?, ?, ?)
-    """, (title, author, year))
+        INSERT INTO books (title, author, year, pdf_file)
+        VALUES (?, ?, ?, ?)
+    """, (title, author, year, pdf_file))
+
+    book_id = cursor.lastrowid
 
     connection.commit()
-
     connection.close()
 
-    print("Book added successfully!")
+    return book_id
 
-#عرض كل الكتب
-def show_books():
 
+def get_all_books():
     connection = connect_db()
+    connection.row_factory = __import__("sqlite3").Row
 
     cursor = connection.cursor()
+    cursor.execute("SELECT * FROM books ORDER BY id DESC")
 
-    cursor.execute("SELECT * FROM books")
-
-    books = cursor.fetchall()
+    books = [dict(row) for row in cursor.fetchall()]
 
     connection.close()
+    return books
 
-    for book in books:
-        print(book)
 
-#البحث عن كتاب
-def search_book(title):
-
+def get_book_by_pdf(filename):
     connection = connect_db()
-
     cursor = connection.cursor()
 
-#الفاصلة في نهاية الأمر بين الأقواس لتوضيح أن القيمة داخلها هو
-#tuple مكون من عنصر واحد
     cursor.execute(
-        "SELECT * FROM books WHERE title LIKE ?",
-        ('%' + title + '%',)
+        "SELECT id FROM books WHERE pdf_file = ?",
+        (filename,)
     )
 
-    results = cursor.fetchall()
-
+    book = cursor.fetchone()
     connection.close()
 
-    for book in results:
-        print(book)
+    return book
 
-    if not results:
-        print("Book not found!")
 
 #حذف كتاب
 def delete_book(book_id):
@@ -94,4 +83,50 @@ def update_book(book_id, title, author, year):
     print("Book updated successfully!")
 
     connection.close()
+
+
+def update_book(book_id, title, author, year):
+    connection = connect_db()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        UPDATE books
+        SET title = ?, author = ?, year = ?
+        WHERE id = ?
+    """, (title, author, year, book_id))
+
+    updated = cursor.rowcount > 0
+
+    connection.commit()
+    connection.close()
+
+    return updated
+
+
+def delete_book(book_id):
+    connection = connect_db()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "SELECT pdf_file FROM books WHERE id = ?",
+        (book_id,)
+    )
+
+    book = cursor.fetchone()
+
+    if book is None:
+        connection.close()
+        return None
+
+    pdf_file = book[0]
+
+    cursor.execute(
+        "DELETE FROM books WHERE id = ?",
+        (book_id,)
+    )
+
+    connection.commit()
+    connection.close()
+
+    return pdf_file
 
