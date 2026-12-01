@@ -1,4 +1,4 @@
-from database import create_table
+from database import create_table, add_pdf_column
 
 from operations import (
     add_book,
